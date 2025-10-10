@@ -9,7 +9,7 @@
         <div class="max-w-4xl mx-auto">
             <!-- Header -->
             <div class="text-center mb-8">
-                <h1 class="text-h1 font-playfair font-semibold text-neutral-800 mb-2">Manage Addresses</h1>
+                <h1 class="text-h1 text-section-heading font-semibold text-neutral-800 mb-2">Manage Addresses</h1>
                 <p class="text-body-lg text-neutral-600">Update your shipping and billing addresses</p>
             </div>
 
@@ -26,7 +26,7 @@
             <!-- Address Form -->
             <div class="bg-white rounded-xl shadow-sm border border-neutral-200 p-8">
                 <div class="flex items-center justify-between mb-6">
-                    <h2 class="text-lg font-playfair font-semibold text-neutral-800">Default Address</h2>
+                    <h2 class="text-lg text-section-heading font-semibold text-neutral-800">Default Address</h2>
                     <div class="text-sm text-neutral-600">
                         {% if stripe_address %}
                             <span class="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-green-100 text-green-800">
@@ -157,7 +157,7 @@
             <!-- Current Address Display -->
             {% if profile.address_line_1 %}
             <div class="mt-6 bg-white rounded-xl shadow-sm border border-neutral-200 p-6">
-                <h3 class="text-lg font-playfair font-semibold text-neutral-800 mb-4">Current Address</h3>
+                <h3 class="text-lg text-section-heading font-semibold text-neutral-800 mb-4">Current Address</h3>
                 <div class="text-neutral-700">
                     <div>{{ profile.address_line_1 }}</div>
                     {% if profile.address_line_2 %}
@@ -171,7 +171,7 @@
 
             <!-- Shipping Information -->
             <div class="mt-6 bg-white rounded-xl shadow-sm border border-neutral-200 p-6">
-                <h3 class="text-lg font-playfair font-semibold text-neutral-800 mb-4">Shipping Information</h3>
+                <h3 class="text-lg text-section-heading font-semibold text-neutral-800 mb-4">Shipping Information</h3>
                 
                 <div class="space-y-4 text-sm text-neutral-600">
                     <div class="flex items-start space-x-3">

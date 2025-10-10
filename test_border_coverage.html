@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Border Coverage Test</title>
+    <link rel="stylesheet" href="static/src/css/design-system.css">
+    <style>
+        .test-section {
+            height: 200px;
+            margin: 20px 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+        .coverage-debug {
+            position: fixed;
+            top: 10px;
+            right: 10px;
+            background: rgba(0,0,0,0.8);
+            color: white;
+            padding: 10px;
+            border-radius: 5px;
+            font-family: monospace;
+            font-size: 12px;
+            z-index: 1000;
+            max-width: 300px;
+        }
+        
+        .resize-controls {
+            position: fixed;
+            top: 10px;
+            left: 10px;
+            background: rgba(0,0,0,0.8);
+            color: white;
+            padding: 10px;
+            border-radius: 5px;
+            font-family: monospace;
+            font-size: 12px;
+            z-index: 1000;
+        }
+        
+        .resize-controls button {
+            margin: 2px;
+            padding: 4px 8px;
+            background: #333;
+            color: white;
+            border: 1px solid #555;
+            border-radius: 3px;
+            cursor: pointer;
+        }
+        
+        .resize-controls button:hover {
+            background: #555;
+        }
+    </style>
+</head>
+<body>
+    <div class="resize-controls">
+        <div>Resize Test:</div>
+        <button onclick="resizeWindow(320)">Mobile</button>
+        <button onclick="resizeWindow(768)">Tablet</button>
+        <button onclick="resizeWindow(1024)">Desktop</button>
+        <button onclick="resizeWindow(1440)">Large</button>
+        <button onclick="resizeWindow(1920)">XL</button>
+    </div>
+
+    <div class="coverage-debug" id="debug-info">
+        Screen: <span id="screen-width"></span>px<br>
+        Category: <span id="screen-category"></span><br>
+        SVG Size: <span id="svg-size"></span><br>
+        Compression: <span id="compression"></span><br>
+        Coverage: <span id="coverage-info"></span><br>
+        Last Resize: <span id="last-resize"></span>
+    </div>
+
+    <!-- Test different background combinations -->
+    <section class="test-section bg-gradient-hero">
+        Hero Section (Mauve Plum)
+    </section>
+    <div class="painter-border painter-border-bottom"></div>
+
+    <section class="test-section bg-mist-blue">
+        Mist Blue Section
+    </section>
+    <div class="painter-border painter-border-bottom"></div>
+
+    <section class="test-section bg-gradient-about">
+        About Section (Sea Glass)
+    </section>
+    <div class="painter-border painter-border-bottom"></div>
+
+    <section class="test-section bg-pale-blush">
+        Pale Blush Section
+    </section>
+    <div class="painter-border painter-border-bottom"></div>
+
+    <section class="test-section bg-deep-ash">
+        Deep Ash Section
+    </section>
+
+    <script src="static/src/js/border-randomizer.js"></script>
+    <script>
+        // Resize simulation function
+        function resizeWindow(width) {
+            if (window.testBorderAtWidth) {
+                window.testBorderAtWidth(width);
+                document.getElementById('last-resize').textContent = new Date().toLocaleTimeString();
+                updateDebugInfo();
+            }
+        }
+
+        // Debug information display
+        function updateDebugInfo() {
+            if (window.borderRandomizer) {
+                const randomizer = window.borderRandomizer;
+                document.getElementById('screen-width').textContent = window.innerWidth;
+                document.getElementById('screen-category').textContent = randomizer.getScreenCategory();
+                document.getElementById('svg-size').textContent = `${randomizer.svgWidth}×${randomizer.svgHeight}`;
+                document.getElementById('compression').textContent = `${(randomizer.compressionRatio * 100).toFixed(1)}%`;
+                document.getElementById('coverage-info').textContent = `${randomizer.maxPositions} SVGs`;
+            }
+        }
+
+        // Update debug info on load and resize
+        window.addEventListener('load', () => {
+            setTimeout(updateDebugInfo, 500);
+        });
+
+        window.addEventListener('resize', () => {
+            setTimeout(updateDebugInfo, 500);
+        });
+
+        // Test coverage at different screen sizes
+        function testCoverageAtWidths() {
+            const testWidths = [320, 768, 1024, 1440, 1920, 2560];
+            
+            testWidths.forEach(width => {
+                if (window.testBorderAtWidth) {
+                    console.log(`\n=== Testing at ${width}px ===`);
+                    window.testBorderAtWidth(width);
+                    
+                    if (window.validateBorderCoverage) {
+                        const result = window.validateBorderCoverage();
+                        console.log(`Efficiency: ${result.efficiency.toFixed(1)}%`);
+                    }
+                }
+            });
+        }
+
+        // Run tests after everything loads
+        setTimeout(testCoverageAtWidths, 1000);
+    </script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Painter Borders</title>
+    <link rel="stylesheet" href="/static/src/css/design-system.css">
+    <style>
+        body { margin: 0; padding: 0; }
+        .test-section {
+            height: 300px;
+            padding: 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+        .bg-test1 { background-color: #C5D6D2; }
+        .bg-test2 { background-color: #F6ECEA; }
+        .bg-test3 { background-color: #9C6B68; }
+    </style>
+</head>
+<body>
+    <div class="test-section bg-test1">
+        <h1>Section 1</h1>
+    </div>
+    
+    <!-- Border between sections -->
+    <div class="painter-border painter-border-bottom painter-border-vintage-rosewood" style="height: 200px; background: red;"></div>
+    
+    <div class="test-section bg-test2">
+        <h1>Section 2</h1>
+    </div>
+    
+    <!-- Border between sections -->
+    <div class="painter-border painter-border-bottom painter-border-mauve-plum" style="height: 200px; background: blue;"></div>
+    
+    <div class="test-section bg-test3">
+        <h1>Section 3</h1>
+    </div>
+</body>
+</html>

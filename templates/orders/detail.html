@@ -11,7 +11,7 @@
             <div class="mb-8">
                 <div class="flex items-center justify-between">
                     <div>
-                        <h1 class="text-h1 font-playfair font-semibold text-neutral-800 mb-2">Order {{ order.order_number }}</h1>
+                        <h1 class="text-h1 text-section-heading font-semibold text-neutral-800 mb-2">Order {{ order.order_number }}</h1>
                         <p class="text-body-lg text-neutral-600">Placed on {{ order.created_at|date:"F j, Y \a\t g:i A" }}</p>
                     </div>
                     <a href="{% url 'orders:history' %}" class="inline-flex items-center px-4 py-2 bg-neutral-100 hover:bg-neutral-200 text-neutral-700 font-medium rounded-lg transition-colors duration-200">
@@ -28,7 +28,7 @@
                 <div class="lg:col-span-2 space-y-6">
                     <!-- Order Status Timeline -->
                     <div class="bg-white rounded-xl shadow-sm border border-neutral-200 p-6">
-                        <h2 class="text-lg font-playfair font-semibold text-neutral-800 mb-6">Order Status</h2>
+                        <h2 class="text-lg text-section-heading font-semibold text-neutral-800 mb-6">Order Status</h2>
                         
                         <div class="relative">
                             <!-- Timeline Line -->
@@ -123,7 +123,7 @@
 
                     <!-- Order Items -->
                     <div class="bg-white rounded-xl shadow-sm border border-neutral-200 p-6">
-                        <h2 class="text-lg font-playfair font-semibold text-neutral-800 mb-6">Order Items</h2>
+                        <h2 class="text-lg text-section-heading font-semibold text-neutral-800 mb-6">Order Items</h2>
                         
                         <div class="space-y-4">
                             {% for item in order.items.all %}
@@ -158,7 +158,7 @@
                     <!-- Order Actions -->
                     {% if order.can_be_cancelled or order.can_be_refunded %}
                     <div class="bg-white rounded-xl shadow-sm border border-neutral-200 p-6">
-                        <h2 class="text-lg font-playfair font-semibold text-neutral-800 mb-4">Order Actions</h2>
+                        <h2 class="text-lg text-section-heading font-semibold text-neutral-800 mb-4">Order Actions</h2>
                         
                         <div class="flex items-center space-x-4">
                             {% if order.can_be_cancelled %}
@@ -186,7 +186,7 @@
                 <!-- Order Summary Sidebar -->
                 <div class="lg:col-span-1">
                     <div class="bg-white rounded-xl shadow-sm border border-neutral-200 p-6 sticky top-24">
-                        <h2 class="text-lg font-playfair font-semibold text-neutral-800 mb-6">Order Summary</h2>
+                        <h2 class="text-lg text-section-heading font-semibold text-neutral-800 mb-6">Order Summary</h2>
                         
                         <!-- Status Badges -->
                         <div class="space-y-3 mb-6">

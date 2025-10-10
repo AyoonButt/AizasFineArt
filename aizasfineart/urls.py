@@ -39,6 +39,7 @@ urlpatterns = [
     path('shop/', views.ShopDjangoView.as_view(), name='shop'),
     path('shop-react/', views.ShopView.as_view(), name='shop_react'),
     path('contact/', views.ContactView.as_view(), name='contact'),
+    path('border-test/', views.BorderTestView.as_view(), name='border_test'),
     
     # Artwork detail pages
     path('art/<slug:slug>/', views.ArtworkDetailView.as_view(), name='artwork_detail'),

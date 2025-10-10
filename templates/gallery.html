@@ -9,7 +9,7 @@
 
 {% block content %}
 <!-- Gallery Hero Section with Breadcrumbs -->
-<section class="hero-section relative section-padding bg-gradient-hero overflow-hidden">
+<section class="hero-section relative section-padding section-bottom-padding bg-gradient-hero overflow-hidden">
     <div class="container">
         
         <div class="text-center max-w-4xl mx-auto">
@@ -47,8 +47,8 @@
                 </div>
                 
                 <!-- Search Bar -->
-                <div class="flex items-center justify-center space-x-4">
-                    <div class="flex items-center space-x-2">
+                <div class="flex items-center justify-center" style="gap: var(--spacing-md);">
+                    <div class="flex items-center" style="gap: var(--spacing-xs);">
                         <label class="text-caption font-medium text-primary">Search:</label>
                         <input type="search" 
                                id="gallery-search-input" 
@@ -56,7 +56,7 @@
                                class="form-input min-w-48">
                     </div>
                     
-                    <label class="flex items-center space-x-2">
+                    <label class="flex items-center" style="gap: var(--spacing-xs);">
                         <input type="checkbox" id="featured-filter" 
                                class="rounded border-muted text-primary focus:ring-primary">
                         <span class="text-caption font-medium text-primary">Featured Only</span>
@@ -68,7 +68,7 @@
 </section>
 
 <!-- Border between Hero and Gallery Content -->
-<div class="painter-border painter-border-bottom painter-border-mist-blue"></div>
+<div class="painter-border painter-border-bottom painter-border-surface"></div>
 
 <!-- Gallery Results Header -->
 <section class="py-8 bg-surface border-b border-muted">
@@ -98,7 +98,7 @@
 </section>
 
 <!-- Gallery Grid -->
-<section class="section-padding bg-surface">
+<section class="section-padding section-bottom-padding bg-surface">
     <div class="container">
         <!-- Gallery Grid using Masonry Layout -->
         <div id="gallery-container" class="gallery-grid-large">
@@ -212,7 +212,7 @@
 </section>
 
 <!-- Border between Gallery Content and CTA -->
-<div class="painter-border painter-border-bottom painter-border-sea-glass"></div>
+<div class="painter-border painter-border-bottom painter-border-mist-blue"></div>
 
 <!-- Call to Action -->
 <section class="section-padding bg-mist-blue">
@@ -232,7 +232,7 @@
                     Each artwork tells a unique story. Commission a custom piece or browse by medium to find your perfect match.
                 {% endif %}
             </p>
-            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+            <div class="flex flex-col sm:flex-row justify-center" style="gap: var(--spacing-md);">
                 <a href="{% url 'contact' %}" class="btn bg-mauve-plum text-white hover:bg-mauve-plum-600">
                     Commission Custom Art
                 </a>

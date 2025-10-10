@@ -102,3 +102,6 @@ celerybeat.pid
 
 # Sentry
 .sentryclirc
+
+# Playwright MCP debugging files
+.playwright-mcp/

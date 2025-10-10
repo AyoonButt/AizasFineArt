@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="800" height="80" viewBox="0 0 800 80" xmlns="http://www.w3.org/2000/svg">
+  <!-- Optimized painterly border for CSS mask usage -->
+  <!-- White fill creates the visible area, transparency creates the painted edge effect -->
+  <defs>
+    <!-- Painterly stroke patterns using simplified paths -->
+    <filter id="roughPaper" x="0%" y="0%" width="100%" height="100%">
+      <feTurbulence baseFrequency="0.04" numOctaves="5" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="1"/>
+    </filter>
+  </defs>
+  
+  <!-- Base painted stroke with irregular edge -->
+  <path d="M0,20 
+           C50,15 100,25 150,18 
+           C200,22 250,14 300,19 
+           C350,16 400,23 450,17 
+           C500,21 550,13 600,20 
+           C650,15 700,24 750,19 
+           C780,17 790,18 800,20
+           L800,80 L0,80 Z" 
+        fill="white" 
+        filter="url(#roughPaper)"/>
+  
+  <!-- Additional paint strokes for texture -->
+  <path d="M0,25 
+           C80,20 120,30 200,23 
+           C280,27 320,21 400,26 
+           C480,22 520,28 600,24 
+           C680,29 720,23 800,26
+           L800,80 L0,80 Z" 
+        fill="white" 
+        opacity="0.8"/>
+  
+  <!-- Fine detail strokes -->
+  <path d="M0,30 
+           C100,28 150,32 250,29 
+           C350,33 450,27 550,31 
+           C650,28 700,34 800,30
+           L800,80 L0,80 Z" 
+        fill="white" 
+        opacity="0.6"/>
+  
+  <!-- Subtle paint texture overlay -->
+  <rect x="0" y="15" width="800" height="65" 
+        fill="white" 
+        opacity="0.3" 
+        filter="url(#roughPaper)"/>
+</svg>

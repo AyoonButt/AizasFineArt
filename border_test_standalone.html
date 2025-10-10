@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painter Border Test</title>
+    <style>
+        /* Copy the relevant CSS from design-system.css */
+        :root {
+            --painter-border-height: clamp(30px, 6vw, 80px);
+            --painter-border-svg: url('/static/images/paintborder2_v1.svg');
+            --painter-border-default-color: #9C6B68;
+            --color-vintage-rosewood: #9C6B68;
+            --color-mauve-plum: #A38194;
+            
+            /* Dynamic Randomization Controls */
+            --border-svg-width: 800px;
+            --border-min-overlap: 400px;
+            --border-max-spacing: 400px;
+            --border-coverage-width: 5000px;
+            --border-random-variance: 100px;
+            
+            /* Dynamic positions - will be set by JavaScript */
+            --border-pos-1: 0px; --border-pos-2: 280px; --border-pos-3: 560px;
+            --border-pos-4: 840px; --border-pos-5: 1120px; --border-pos-6: 1400px;
+            --border-pos-7: 1680px; --border-pos-8: 1960px; --border-pos-9: 2240px;
+            --border-pos-10: 2520px; --border-pos-11: 2800px; --border-pos-12: 3080px;
+            --border-pos-13: 3360px; --border-pos-14: 3640px; --border-pos-15: 3920px;
+            --border-pos-16: 4200px; --border-pos-17: 4480px; --border-pos-18: 4760px;
+        }
+
+        body { margin: 0; padding: 0; font-family: Arial, sans-serif; }
+        
+        .test-section {
+            height: 400px;
+            padding: 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: bold;
+        }
+        .bg-test1 { background-color: #C5D6D2; }
+        .bg-test2 { background-color: #F6ECEA; }
+        .bg-test3 { background-color: #9C6B68; color: white; }
+
+        /* Painter Border Base Classes */
+        .painter-border,
+        .painter-border-bottom {
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Standalone border divs - visible border, zero layout space */
+        .painter-border:empty,
+        .painter-border-bottom:empty {
+            height: var(--painter-border-height);
+            margin-bottom: -794px;
+            padding: 0;
+        }
+
+        /* Bottom-only borders */
+        .painter-border-bottom::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100vw;
+            height: var(--painter-border-height);
+            background: var(--painter-border-color, var(--painter-border-default-color));
+            transform: translateY(50%);
+            mask: 
+                var(--painter-border-svg) no-repeat 0px center / auto var(--painter-border-height),
+                var(--painter-border-svg) no-repeat 600px center / auto var(--painter-border-height),
+                var(--painter-border-svg) no-repeat 1200px center / auto var(--painter-border-height),
+                var(--painter-border-svg) no-repeat 1800px center / auto var(--painter-border-height),
+                var(--painter-border-svg) no-repeat 2400px center / auto var(--painter-border-height),
+                var(--painter-border-svg) no-repeat 3000px center / auto var(--painter-border-height),
+                var(--painter-border-svg) no-repeat 3600px center / auto var(--painter-border-height),
+                var(--painter-border-svg) no-repeat 4200px center / auto var(--painter-border-height),
+                var(--painter-border-svg) no-repeat 4800px center / auto var(--painter-border-height),
+                var(--painter-border-svg) no-repeat 5400px center / auto var(--painter-border-height);
+            -webkit-mask: 
+                var(--painter-border-svg) no-repeat 0px center / auto var(--painter-border-height),
+                var(--painter-border-svg) no-repeat 600px center / auto var(--painter-border-height),
+                var(--painter-border-svg) no-repeat 1200px center / auto var(--painter-border-height),
+                var(--painter-border-svg) no-repeat 1800px center / auto var(--painter-border-height),
+                var(--painter-border-svg) no-repeat 2400px center / auto var(--painter-border-height),
+                var(--painter-border-svg) no-repeat 3000px center / auto var(--painter-border-height),
+                var(--painter-border-svg) no-repeat 3600px center / auto var(--painter-border-height),
+                var(--painter-border-svg) no-repeat 4200px center / auto var(--painter-border-height),
+                var(--painter-border-svg) no-repeat 4800px center / auto var(--painter-border-height),
+                var(--painter-border-svg) no-repeat 5400px center / auto var(--painter-border-height);
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        /* Dynamic border system - overrides hardcoded positions when class is applied */
+        .painter-border-dynamic::after,
+        .painter-border.painter-border-dynamic::after,
+        .painter-border-bottom.painter-border-dynamic::after {
+            mask: 
+                var(--painter-border-svg) no-repeat var(--border-pos-1) center / auto var(--painter-border-height),
+                var(--painter-border-svg) no-repeat var(--border-pos-2) center / auto var(--painter-border-height),
+                var(--painter-border-svg) no-repeat var(--border-pos-3) center / auto var(--painter-border-height),
+                var(--painter-border-svg) no-repeat var(--border-pos-4) center / auto var(--painter-border-height),
+                var(--painter-border-svg) no-repeat var(--border-pos-5) center / auto var(--painter-border-height),
+                var(--painter-border-svg) no-repeat var(--border-pos-6) center / auto var(--painter-border-height),
+                var(--painter-border-svg) no-repeat var(--border-pos-7) center / auto var(--painter-border-height),
+                var(--painter-border-svg) no-repeat var(--border-pos-8) center / auto var(--painter-border-height),
+                var(--painter-border-svg) no-repeat var(--border-pos-9) center / auto var(--painter-border-height),
+                var(--painter-border-svg) no-repeat var(--border-pos-10) center / auto var(--painter-border-height),
+                var(--painter-border-svg) no-repeat var(--border-pos-11) center / auto var(--painter-border-height),
+                var(--painter-border-svg) no-repeat var(--border-pos-12) center / auto var(--painter-border-height),
+                var(--painter-border-svg) no-repeat var(--border-pos-13) center / auto var(--painter-border-height),
+                var(--painter-border-svg) no-repeat var(--border-pos-14) center / auto var(--painter-border-height),
+                var(--painter-border-svg) no-repeat var(--border-pos-15) center / auto var(--painter-border-height),
+                var(--painter-border-svg) no-repeat var(--border-pos-16) center / auto var(--painter-border-height),
+                var(--painter-border-svg) no-repeat var(--border-pos-17) center / auto var(--painter-border-height),
+                var(--painter-border-svg) no-repeat var(--border-pos-18) center / auto var(--painter-border-height);
+            -webkit-mask: 
+                var(--painter-border-svg) no-repeat var(--border-pos-1) center / auto var(--painter-border-height),
+                var(--painter-border-svg) no-repeat var(--border-pos-2) center / auto var(--painter-border-height),
+                var(--painter-border-svg) no-repeat var(--border-pos-3) center / auto var(--painter-border-height),
+                var(--painter-border-svg) no-repeat var(--border-pos-4) center / auto var(--painter-border-height),
+                var(--painter-border-svg) no-repeat var(--border-pos-5) center / auto var(--painter-border-height),
+                var(--painter-border-svg) no-repeat var(--border-pos-6) center / auto var(--painter-border-height),
+                var(--painter-border-svg) no-repeat var(--border-pos-7) center / auto var(--painter-border-height),
+                var(--painter-border-svg) no-repeat var(--border-pos-8) center / auto var(--painter-border-height),
+                var(--painter-border-svg) no-repeat var(--border-pos-9) center / auto var(--painter-border-height),
+                var(--painter-border-svg) no-repeat var(--border-pos-10) center / auto var(--painter-border-height),
+                var(--painter-border-svg) no-repeat var(--border-pos-11) center / auto var(--painter-border-height),
+                var(--painter-border-svg) no-repeat var(--border-pos-12) center / auto var(--painter-border-height),
+                var(--painter-border-svg) no-repeat var(--border-pos-13) center / auto var(--painter-border-height),
+                var(--painter-border-svg) no-repeat var(--border-pos-14) center / auto var(--painter-border-height),
+                var(--painter-border-svg) no-repeat var(--border-pos-15) center / auto var(--painter-border-height),
+                var(--painter-border-svg) no-repeat var(--border-pos-16) center / auto var(--painter-border-height),
+                var(--painter-border-svg) no-repeat var(--border-pos-17) center / auto var(--painter-border-height),
+                var(--painter-border-svg) no-repeat var(--border-pos-18) center / auto var(--painter-border-height);
+        }
+
+        /* Color Themes */
+        .painter-border-vintage-rosewood { --painter-border-color: var(--color-vintage-rosewood); }
+        .painter-border-mauve-plum { --painter-border-color: var(--color-mauve-plum); }
+    </style>
+</head>
+<body>
+    <div class="test-section bg-test1">
+        <h1>Section 1 - Sea Glass Background</h1>
+    </div>
+    
+    <!-- Border between sections -->
+    <div class="painter-border painter-border-bottom painter-border-vintage-rosewood"></div>
+    
+    <div class="test-section bg-test2">
+        <h1>Section 2 - Pale Blush Background</h1>
+    </div>
+    
+    <!-- Border between sections -->
+    <div class="painter-border painter-border-bottom painter-border-mauve-plum"></div>
+    
+    <div class="test-section bg-test3">
+        <h1>Section 3 - Vintage Rosewood Background</h1>
+    </div>
+
+    <div style="padding: 2rem; background: #f0f0f0;">
+        <h2>Border Status:</h2>
+        <p>If you see decorative painter borders between the colored sections above, the implementation is working.</p>
+        <p>The borders should be large (300-600px height) and repeat across the width.</p>
+        <p>Responsive border system with auto-scaling height</p>
+        <p>SVG: paintborder2_v1.svg (800px × 175px original)</p>
+        <p>Height: responsive clamp(30px, 6vw, 80px)</p>
+        <p>Coverage: Dynamic JavaScript-generated positions</p>
+        <p>Overlap strategy: Configurable minimum overlap (400px default)</p>
+        <p>Container: 100vw width, no offset for ultra-wide coverage</p>
+        <p>Randomization: ±100px variance per border instance</p>
+        <p>System: Dynamic per-page-load unique borders</p>
+        <button onclick="regenerateBorders()">Regenerate Borders</button>
+    </div>
+
+    <script>
+        // Inline border randomizer for testing
+        class BorderRandomizer {
+            constructor() {
+                this.svgWidth = 800;
+                this.minOverlap = 400;
+                this.maxSpacing = 400;
+                this.coverageWidth = 5000;
+                this.variance = 100;
+                this.borderIndex = 0;
+            }
+
+            generatePositions(startOffset = 0) {
+                const positions = [];
+                
+                // CRITICAL: Start at negative position to ensure left edge coverage
+                const leftEdgeStart = -600 + startOffset + (Math.random() * this.variance * 2 - this.variance);
+                positions.push(Math.round(leftEdgeStart));
+                
+                // Generate positions until we cover well beyond the required width
+                const extendedCoverage = this.coverageWidth + this.svgWidth;
+                
+                while (positions[positions.length - 1] < extendedCoverage) {
+                    const lastPos = positions[positions.length - 1];
+                    const baseSpacing = Math.random() * this.maxSpacing;
+                    const randomOffset = Math.random() * this.variance * 2 - this.variance;
+                    const spacing = Math.max(this.minOverlap, baseSpacing + randomOffset);
+                    const nextPos = lastPos + spacing;
+                    positions.push(Math.round(nextPos));
+                }
+                
+                return positions;
+            }
+
+            randomizeBorder(borderElement) {
+                const startOffset = (this.borderIndex * 150) % this.svgWidth - 200;
+                const positions = this.generatePositions(startOffset);
+                
+                const style = borderElement.style;
+                positions.forEach((pos, index) => {
+                    if (index < 18) {
+                        style.setProperty(`--border-pos-${index + 1}`, `${pos}px`);
+                    }
+                });
+                
+                borderElement.classList.add('painter-border-dynamic');
+                this.borderIndex++;
+            }
+
+            initializeAll() {
+                const borderElements = document.querySelectorAll('.painter-border, .painter-border-bottom');
+                borderElements.forEach(element => {
+                    element.classList.remove('painter-border-dynamic');
+                    this.randomizeBorder(element);
+                });
+            }
+        }
+
+        let randomizer;
+        document.addEventListener('DOMContentLoaded', () => {
+            randomizer = new BorderRandomizer();
+            randomizer.initializeAll();
+        });
+
+        function regenerateBorders() {
+            if (randomizer) {
+                randomizer.borderIndex = 0;
+                randomizer.initializeAll();
+            }
+        }
+    </script>
+</body>
+</html>

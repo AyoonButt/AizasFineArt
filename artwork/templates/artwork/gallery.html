@@ -20,7 +20,7 @@
 <section class="py-16 bg-gradient-subtle from-primary-50 to-secondary-50">
     <div class="container mx-auto px-4">
         <div class="text-center max-w-3xl mx-auto">
-            <h1 class="text-h1 font-playfair font-bold text-neutral-800 mb-4">Art Gallery</h1>
+            <h1 class="text-h1 text-section-heading font-bold text-neutral-800 mb-4">Art Gallery</h1>
             <p class="text-body-lg text-neutral-600 leading-relaxed">
                 Explore a curated collection of original watercolor and oil paintings, 
                 each piece capturing unique moments of beauty, emotion, and inspiration.
@@ -36,7 +36,7 @@
             <!-- Filters Sidebar -->
             <aside class="lg:col-span-1">
                 <div class="filter-sidebar card p-6">
-                    <h3 class="font-playfair font-semibold text-lg text-neutral-800 mb-6">Filter Artworks</h3>
+                    <h3 class="text-section-heading font-semibold text-lg text-neutral-800 mb-6">Filter Artworks</h3>
                     
                     <!-- Search -->
                     <div class="mb-6">
@@ -215,7 +215,7 @@
                                     
                                     <div class="artwork-overlay">
                                         <div class="absolute bottom-4 left-4 text-white">
-                                            <h3 class="font-playfair font-semibold text-lg mb-1">{{ artwork.title }}</h3>
+                                            <h3 class="text-section-heading font-semibold text-lg mb-1">{{ artwork.title }}</h3>
                                             <p class="text-sm opacity-90">{{ artwork.get_medium_display }} • {{ artwork.dimensions_display }}</p>
                                         </div>
                                         
@@ -238,7 +238,7 @@
                             <!-- Artwork Info (visible in grid view) -->
                             <div class="artwork-info p-4">
                                 <div class="flex justify-between items-start mb-2">
-                                    <h3 class="font-playfair font-semibold text-lg text-neutral-800">
+                                    <h3 class="text-section-heading font-semibold text-lg text-neutral-800">
                                         <a href="{{ artwork.get_absolute_url }}" class="hover:text-primary-600">{{ artwork.title }}</a>
                                     </h3>
                                     {% if user.is_authenticated %}
@@ -266,7 +266,7 @@
                     {% empty %}
                     <div class="col-span-full text-center py-12">
                         <div class="text-6xl mb-4">🎨</div>
-                        <h3 class="text-xl font-playfair font-semibold mb-2">No artworks found</h3>
+                        <h3 class="text-xl text-section-heading font-semibold mb-2">No artworks found</h3>
                         <p class="text-neutral-600 mb-6">Try adjusting your filters or search terms</p>
                         <button class="clear-filters btn-primary">Clear Filters</button>
                     </div>

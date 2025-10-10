@@ -1,3 +1,4 @@
+
 #!/usr/bin/env python3
 """
 Performance Testing Script for Aiza's Fine Art Website

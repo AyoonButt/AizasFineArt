@@ -10,7 +10,7 @@
         <div class="container mx-auto px-4 py-6">
             <div class="flex items-center justify-between">
                 <div>
-                    <h1 class="text-h1 font-playfair font-bold text-neutral-800">Artist Dashboard</h1>
+                    <h1 class="text-h1 text-section-heading font-bold text-neutral-800">Artist Dashboard</h1>
                     <p class="text-neutral-600 mt-1">Manage your artwork collection and business</p>
                 </div>
                 <div class="flex items-center space-x-4">
@@ -129,7 +129,7 @@
             <div class="lg:col-span-2">
                 <div class="bg-white rounded-xl shadow-soft p-6">
                     <div class="flex items-center justify-between mb-6">
-                        <h2 class="text-xl font-playfair font-semibold text-neutral-800">Recent Artworks</h2>
+                        <h2 class="text-xl text-section-heading font-semibold text-neutral-800">Recent Artworks</h2>
                         <a href="{% url 'artwork_list' %}" class="text-primary-600 hover:text-primary-700 text-sm font-medium">
                             View All →
                         </a>
@@ -202,7 +202,7 @@
                 <!-- Purchase Analytics by Medium -->
                 {% if purchases_by_medium %}
                 <div class="bg-white rounded-xl shadow-soft p-6">
-                    <h3 class="text-lg font-playfair font-semibold text-neutral-800 mb-4">Sales by Medium</h3>
+                    <h3 class="text-lg text-section-heading font-semibold text-neutral-800 mb-4">Sales by Medium</h3>
                     <div class="space-y-3">
                         {% for stat in purchases_by_medium %}
                         <div class="flex items-center justify-between">
@@ -220,7 +220,7 @@
                 <!-- Purchase Analytics by Type -->
                 {% if purchases_by_type %}
                 <div class="bg-white rounded-xl shadow-soft p-6">
-                    <h3 class="text-lg font-playfair font-semibold text-neutral-800 mb-4">Sales by Type</h3>
+                    <h3 class="text-lg text-section-heading font-semibold text-neutral-800 mb-4">Sales by Type</h3>
                     <div class="space-y-3">
                         {% for stat in purchases_by_type %}
                         <div class="flex items-center justify-between">
@@ -237,7 +237,7 @@
 
                 <!-- Quick Actions -->
                 <div class="bg-white rounded-xl shadow-soft p-6">
-                    <h3 class="text-lg font-playfair font-semibold text-neutral-800 mb-4">Quick Actions</h3>
+                    <h3 class="text-lg text-section-heading font-semibold text-neutral-800 mb-4">Quick Actions</h3>
                     <div class="space-y-2">
                         <a href="{% url 'artwork_create' %}" class="block w-full btn-primary text-center">Add New Artwork</a>
                         <a href="{% url 'artwork_list' %}" class="block w-full btn-outline text-center">Manage All Artworks</a>

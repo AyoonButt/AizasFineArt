@@ -1153,3 +1153,8 @@ def wishlist_clear(request):
             return JsonResponse({'success': False, 'message': 'Please log in'})
     
     return JsonResponse({'success': False, 'message': 'Method not allowed'}, status=405)
+
+
+class BorderTestView(TemplateView):
+    """Simple border test page"""
+    template_name = 'border_test.html'

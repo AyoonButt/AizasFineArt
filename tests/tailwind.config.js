@@ -103,7 +103,7 @@ module.exports = {
       fontFamily: {
         // Sea Glass & Rosewood Typography
         'logo': ['Nadeko', 'serif'], // Logo font
-        'heading': ['Colton', 'serif'], // Headings
+        'heading': ['Oswald', 'sans-serif'], // Headings
         'body': ['Karla', 'sans-serif'], // Body text
         'decorative': ['Baar Sophia', 'serif'], // Decorative accents
       },

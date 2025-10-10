@@ -8,26 +8,77 @@
    FONT LOADING
    ============================================ */
 
-/* Google Fonts - Karla - Moved to base.html to avoid build timeouts */
-/* @import url('https://fonts.googleapis.com/css2?family=Karla:wght@300;400;500;600;700&display=swap'); */
-
-/* Custom Font Declarations - Disabled due to placeholder files */
-/*
+/* Karla Font Family - Using local font files */
 @font-face {
-  font-family: 'Nadeko';
-  src: url('../fonts/Nadeko-Regular.woff2') format('woff2'),
-       url('../fonts/Nadeko-Regular.woff') format('woff'),
-       url('../fonts/Nadeko-Regular.ttf') format('truetype');
+  font-family: 'Karla';
+  src: url('../fonts/Karla/static/Karla-Regular.ttf') format('truetype');
   font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
 
 @font-face {
+  font-family: 'Karla';
+  src: url('../fonts/Karla/static/Karla-Italic.ttf') format('truetype');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Karla';
+  src: url('../fonts/Karla/static/Karla-Medium.ttf') format('truetype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Karla';
+  src: url('../fonts/Karla/static/Karla-MediumItalic.ttf') format('truetype');
+  font-weight: 500;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Karla';
+  src: url('../fonts/Karla/static/Karla-SemiBold.ttf') format('truetype');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Karla';
+  src: url('../fonts/Karla/static/Karla-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Nadeko Font Family */
+@font-face {
+  font-family: 'Nadeko';
+  src: url('../fonts/nadeko-font/Nadeko-5yB0v.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Colton Font Family - Using new WOFF files */
+@font-face {
   font-family: 'Colton';
-  src: url('../fonts/Colton-Regular.woff2') format('woff2'),
-       url('../fonts/Colton-Regular.woff') format('woff'),
-       url('../fonts/Colton-Regular.ttf') format('truetype');
+  src: url('../fonts/colton-font/Colton.woff') format('woff');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Baar Sophia Font Family */
+@font-face {
+  font-family: 'Baar Sophia';
+  src: url('../fonts/baar-sophia-font/BaarSophia-lg4Z.ttf') format('truetype');
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -35,14 +86,27 @@
 
 @font-face {
   font-family: 'Baar Sophia';
-  src: url('../fonts/BaarSophia-Regular.woff2') format('woff2'),
-       url('../fonts/BaarSophia-Regular.woff') format('woff'),
-       url('../fonts/BaarSophia-Regular.ttf') format('truetype');
-  font-weight: 400;
+  src: url('../fonts/baar-sophia-font/BaarSophiaBold-nReR.ttf') format('truetype');
+  font-weight: 700;
   font-style: normal;
-  font-display: optional;
+  font-display: swap;
 }
-*/
+
+@font-face {
+  font-family: 'Baar Sophia';
+  src: url('../fonts/baar-sophia-font/BaarSophiaItalic-RpEv.ttf') format('truetype');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Baar Sophia';
+  src: url('../fonts/baar-sophia-font/BaarSophiaBolditalic-1GJj.ttf') format('truetype');
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
 
 /* ============================================
    CSS CUSTOM PROPERTIES - COLOR SYSTEM
@@ -97,31 +161,50 @@
   --color-deep-ash-60: rgba(47, 47, 47, 0.6);
   --color-deep-ash-80: rgba(47, 47, 47, 0.8);
   
-  /* Font Family Variables - Using fallback fonts until custom fonts are available */
-  --font-logo: 'Georgia', serif;
-  --font-heading: 'Georgia', serif;
-  --font-body: 'Karla', sans-serif;
-  --font-decorative: 'Georgia', serif;
+  /* Font Family Variables - Using custom fonts with proper fallbacks */
+  --font-logo: 'Nadeko', 'Baar Sophia', 'Georgia', serif;
+  --font-heading: 'Colton', 'Baar Sophia', 'Georgia', serif;
+  --font-body: 'Karla', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-decorative: 'Baar Sophia', 'Nadeko', 'Georgia', serif;
   
   /* Typography Scale with Responsive Sizing */
   --text-logo: clamp(2rem, 4vw, 3.5rem);
   --text-page-title: clamp(2.5rem, 5vw, 4rem);
   --text-section-heading: clamp(1.75rem, 3vw, 2.5rem);
-  --text-artwork-title: clamp(1.25rem, 2.5vw, 1.75rem);
+  --text-artwork-title: clamp(1rem, 2vw, 1.375rem);
   --text-body: clamp(1rem, 1.2vw, 1.125rem);
   --text-navigation: 1rem;
   --text-button: 1rem;
   --text-caption: 0.875rem;
   --text-decorative: clamp(1.5rem, 3vw, 2rem);
   
-  /* Spacing Scale */
-  --spacing-xs: 0.5rem;
-  --spacing-sm: 1rem;
-  --spacing-md: 1.5rem;
-  --spacing-lg: 2rem;
-  --spacing-xl: 3rem;
-  --spacing-2xl: 4rem;
-  --spacing-3xl: 6rem;
+  /* Professional Spacing Scale */
+  --spacing-2xs: 0.25rem;    /* 4px - Fine details, borders */
+  --spacing-xs: 0.5rem;      /* 8px - Tight spacing */
+  --spacing-sm: 0.75rem;     /* 12px - Small gaps */
+  --spacing-md: 1rem;        /* 16px - Standard spacing */
+  --spacing-lg: 1.5rem;      /* 24px - Comfortable spacing */
+  --spacing-xl: 2rem;        /* 32px - Section content spacing */
+  --spacing-2xl: 3.5rem;       /* 56px - Large spacing (increased) */
+  --spacing-3xl: 5rem;       /* 80px - Section padding (increased) */
+  --spacing-4xl: 7rem;       /* 112px - Hero sections (increased) */
+  --spacing-5xl: 9rem;       /* 144px - Large page sections (increased) */
+  
+  /* Semantic Spacing - Enhanced for better visual hierarchy */
+  --section-padding-y: var(--spacing-md);
+  --section-spacing: var(--spacing-2xl);
+  --section-ending-spacing: var(--spacing-4xl);  /* More space at section ends */
+  --title-spacing-before: var(--spacing-2xl);    /* More space before titles */
+  --content-spacing: var(--spacing-xl);
+  --component-spacing: var(--spacing-lg);
+  --element-spacing: var(--spacing-md);
+  --tight-spacing: var(--spacing-sm);
+  
+  /* Professional Content Widths */
+  --content-width-narrow: 65ch;    /* Optimal reading width */
+  --content-width-medium: 75ch;    /* Comfortable reading */
+  --content-width-wide: 85ch;      /* Maximum readable width */
+  --content-width-prose: 70ch;     /* Body text optimal */
   
   /* Border Radius */
   --radius-sm: 0.375rem;
@@ -168,6 +251,7 @@ body {
   background-color: var(--color-background);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden; /* Prevent horizontal scrollbar while keeping border visuals */
 }
 
 /* ============================================
@@ -352,6 +436,119 @@ body {
 }
 
 /* ============================================
+   BUTTON COMPONENTS
+   ============================================ */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.875rem 2rem;
+  font-family: var(--font-body);
+  font-size: var(--text-button);
+  font-weight: 500;
+  line-height: 1;
+  text-decoration: none;
+  text-align: center;
+  border: 2px solid transparent;
+  border-radius: var(--radius-xl);  /* More rounded as requested */
+  cursor: pointer;
+  transition: all var(--transition-base);
+  white-space: nowrap;
+  user-select: none;
+}
+
+.btn:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--color-primary-20);
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* Primary Button - Updated colors for better contrast */
+.btn-primary {
+  background-color: var(--color-vintage-rosewood);
+  color: white;
+  border-color: var(--color-vintage-rosewood);
+}
+
+.btn-primary:hover {
+  background-color: var(--color-deep-ash);
+  border-color: var(--color-deep-ash);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-lg);
+}
+
+/* Secondary Button - Improved styling */
+.btn-secondary {
+  background-color: transparent;
+  color: var(--color-vintage-rosewood);
+  border-color: var(--color-vintage-rosewood);
+}
+
+.btn-secondary:hover {
+  background-color: var(--color-vintage-rosewood);
+  color: white;
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+}
+
+/* Tertiary/Ghost Button */
+.btn-tertiary {
+  background-color: transparent;
+  color: var(--color-deep-ash);
+  border-color: var(--color-border);
+}
+
+.btn-tertiary:hover {
+  background-color: var(--color-pale-blush);
+  border-color: var(--color-vintage-rosewood);
+  color: var(--color-vintage-rosewood);
+}
+
+/* Button Sizes */
+.btn-sm {
+  padding: 0.625rem 1.25rem;
+  font-size: 0.875rem;
+  border-radius: var(--radius-lg);
+}
+
+.btn-lg {
+  padding: 1rem 2.5rem;
+  font-size: 1.125rem;
+  border-radius: var(--radius-xl);
+}
+
+/* ============================================
+   SERVICE CARD COMPONENTS
+   ============================================ */
+
+.service-card {
+  display: block;
+  aspect-ratio: 1;
+  text-decoration: none;
+  border-radius: 0;  /* No borders as requested */
+  cursor: pointer;
+  min-height: 280px;
+}
+
+.service-card:hover {
+  text-decoration: none;
+}
+
+.service-card h3 {
+  transition: color var(--transition-base);
+}
+
+.service-card:hover h3 {
+  transform: translateY(-2px);
+}
+
+/* ============================================
    LAYOUT UTILITIES
    ============================================ */
 
@@ -359,23 +556,63 @@ body {
   width: 100%;
   max-width: 1200px;
   margin: 0 auto;
-  padding: 0 1rem;
+  padding: 0 var(--spacing-md);
 }
 
 .container-wide {
   width: 100%;
   max-width: 1400px;
   margin: 0 auto;
-  padding: 0 1rem;
+  padding: 0 var(--spacing-md);
 }
 
+.container-narrow {
+  width: 100%;
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 0 var(--spacing-md);
+}
+
+/* Professional Section Spacing */
 .section-padding {
-  padding: var(--spacing-3xl) 0;
+  padding-top: var(--section-padding-y);
+  padding-bottom: var(--spacing-4xl); /* More space at bottom */
+}
+
+.section-bottom-padding {
+  padding-bottom: var(--spacing-4xl); /* Extra bottom padding for sections with borders */
 }
 
 .section-padding-sm {
   padding: var(--spacing-2xl) 0;
 }
+
+.section-padding-lg {
+  padding: var(--spacing-4xl) 0;
+}
+
+.section-padding-xl {
+  padding: var(--spacing-5xl) 0;
+}
+
+/* Semantic Spacing Classes */
+.section-spacing { margin-bottom: var(--section-spacing); }
+.content-spacing { margin-bottom: var(--content-spacing); }
+.component-spacing { margin-bottom: var(--component-spacing); }
+.element-spacing { margin-bottom: var(--element-spacing); }
+.tight-spacing { margin-bottom: var(--tight-spacing); }
+
+/* Professional Content Width Constraints */
+.content-width-narrow { max-width: var(--content-width-narrow); margin-left: auto; margin-right: auto; }
+.content-width-medium { max-width: var(--content-width-medium); margin-left: auto; margin-right: auto; }
+.content-width-wide { max-width: var(--content-width-wide); margin-left: auto; margin-right: auto; }
+.content-width-prose { max-width: var(--content-width-prose); margin-left: auto; margin-right: auto; }
+
+/* Vertical Spacing Utilities */
+.space-y-professional > * + * { margin-top: var(--spacing-sm); }
+.space-y-component > * + * { margin-top: var(--spacing-md); }
+.space-y-content > * + * { margin-top: var(--spacing-lg); }
+.space-y-section > * + * { margin-top: var(--spacing-xl); }
 
 /* ============================================
    SOLID BACKGROUNDS - FULL PALETTE
@@ -538,13 +775,28 @@ body {
   :root {
     --text-logo: 2rem;
     --text-page-title: 2.5rem;
-    --spacing-xl: 2rem;
-    --spacing-2xl: 3rem;
-    --spacing-3xl: 4rem;
+    
+    /* Adjusted Mobile Spacing */
+    --spacing-xl: 1.5rem;        /* 24px instead of 32px */
+    --spacing-2xl: 2rem;         /* 32px instead of 48px */
+    --spacing-3xl: 2.5rem;       /* 40px instead of 64px */
+    --spacing-4xl: 3rem;         /* 48px instead of 96px */
+    --spacing-5xl: 4rem;         /* 64px instead of 128px */
+    
+    /* Mobile Semantic Spacing */
+    --section-padding-y: var(--spacing-2xl);
+    --section-spacing: var(--spacing-lg);
+    --content-spacing: var(--spacing-md);
+    --component-spacing: var(--spacing-sm);
   }
   
   .container {
-    padding: 0 1rem;
+    padding: 0 var(--spacing-md);
+  }
+  
+  .container-narrow,
+  .container-wide {
+    padding: 0 var(--spacing-md);
   }
   
   .btn {
@@ -554,6 +806,15 @@ body {
   
   .text-body {
     line-height: 1.7;
+  }
+  
+  /* Mobile Content Widths */
+  .content-width-narrow,
+  .content-width-medium,
+  .content-width-wide,
+  .content-width-prose {
+    max-width: 100%;
+    padding: 0 var(--spacing-xs);
   }
 }
 
@@ -626,120 +887,14 @@ body {
   border: 0;
 }
 
-/* ============================================
-   PAINTER BORDER SYSTEM
-   ============================================ */
+/* Painter border implementation moved to JavaScript for dynamic positioning */
 
-/* CSS Custom Properties for Painter Border System */
-:root {
-  --painter-border-height: clamp(40px, 8vw, 120px);
-  --painter-border-svg: url('/static/images/painter_border.svg');
-  --painter-border-default-color: var(--color-vintage-rosewood);
-}
-
-/* Painter Border Base Classes */
-.painter-border,
-.painter-border-bottom {
-  position: relative;
-  overflow: hidden;
-}
-
-/* Standalone border divs - visible border, zero layout space */
-.painter-border:empty,
-.painter-border-bottom:empty {
-  height: var(--painter-border-height);
-  margin-bottom: calc(-1 * var(--painter-border-height));
-  padding: 0;
-}
-
-/* Only bottom borders - rotated 180 degrees and positioned at section boundary */
-.painter-border-bottom::after {
-  content: '';
-  position: absolute;
-  bottom: 0;
-  left: -300px;
-  width: calc(100% + 600px);
-  height: var(--painter-border-height);
-  background: var(--painter-border-color, var(--painter-border-default-color));
-  transform: rotate(180deg) translateY(50%);
-  mask: 
-    var(--painter-border-svg) no-repeat 0px center / 614px var(--painter-border-height),
-    var(--painter-border-svg) no-repeat 450px center / 614px var(--painter-border-height),
-    var(--painter-border-svg) no-repeat 900px center / 614px var(--painter-border-height),
-    var(--painter-border-svg) no-repeat 1350px center / 614px var(--painter-border-height),
-    var(--painter-border-svg) no-repeat 1800px center / 614px var(--painter-border-height);
-  -webkit-mask: 
-    var(--painter-border-svg) no-repeat 0px center / 614px var(--painter-border-height),
-    var(--painter-border-svg) no-repeat 450px center / 614px var(--painter-border-height),
-    var(--painter-border-svg) no-repeat 900px center / 614px var(--painter-border-height),
-    var(--painter-border-svg) no-repeat 1350px center / 614px var(--painter-border-height),
-    var(--painter-border-svg) no-repeat 1800px center / 614px var(--painter-border-height);
-  pointer-events: none;
-  z-index: 10;
-}
-
-/* Color Themes */
-.painter-border-primary { --painter-border-color: var(--color-vintage-rosewood); }
-.painter-border-secondary { --painter-border-color: var(--color-mauve-plum); }
-.painter-border-accent { --painter-border-color: var(--color-sea-glass); }
-.painter-border-muted { --painter-border-color: var(--color-pale-blush); }
-.painter-border-dark { --painter-border-color: var(--color-deep-ash); }
-.painter-border-light { --painter-border-color: #ffffff; }
-
-/* Specific color classes */
-.painter-border-vintage-rosewood { --painter-border-color: var(--color-vintage-rosewood); }
-.painter-border-mauve-plum { --painter-border-color: var(--color-mauve-plum); }
-.painter-border-sea-glass { --painter-border-color: var(--color-sea-glass); }
-.painter-border-pale-blush { --painter-border-color: var(--color-pale-blush); }
-.painter-border-mist-blue { --painter-border-color: var(--color-mist-blue); }
-.painter-border-surface { --painter-border-color: var(--color-surface); }
+/* Painter border specific color classes */
+.painter-border-vintage-rosewood { --painter-border-color: #9C6B68; }
+.painter-border-mauve-plum { --painter-border-color: #A38194; }
+.painter-border-sea-glass { --painter-border-color: #C5D6D2; }
+.painter-border-pale-blush { --painter-border-color: #F6ECEA; }
+.painter-border-mist-blue { --painter-border-color: #DCE3E8; }
+.painter-border-surface { --painter-border-color: #ffffff; }
 .painter-border-white { --painter-border-color: #ffffff; }
-.painter-border-deep-ash { --painter-border-color: var(--color-deep-ash); }
-
-/* Page-specific color overrides */
-/* Home Page */
-[data-page="home"] .bg-gradient-hero.painter-border-bottom { --painter-border-color: var(--color-mist-blue); }
-[data-page="home"] .bg-mist-blue.painter-border-top { --painter-border-color: var(--color-mauve-plum); }
-[data-page="home"] .bg-gradient-about.painter-border-top { --painter-border-color: var(--color-sea-glass); }
-[data-page="home"] .bg-pale-blush.painter-border-top { --painter-border-color: var(--color-sage-green); }
-[data-page="home"] .bg-deep-ash.painter-border-top { --painter-border-color: var(--color-mauve-plum); }
-[data-page="home"] .bg-deep-ash.painter-border-bottom { --painter-border-color: var(--color-vintage-rosewood); }
-
-/* Gallery Page */
-[data-page="gallery"] .bg-gradient-hero.painter-border-bottom { --painter-border-color: #ffffff; }
-[data-page="gallery"] .bg-mist-blue.painter-border-top { --painter-border-color: #ffffff; }
-
-/* About Page */
-[data-page="about"] .bg-pale-blush.painter-border-top { --painter-border-color: var(--color-sea-glass); }
-[data-page="about"] .bg-gradient-hero.painter-border-top { --painter-border-color: var(--color-pale-blush); }
-[data-page="about"] .bg-vintage-rosewood.painter-border-top { --painter-border-color: var(--color-mauve-plum); }
-[data-page="about"] .bg-gradient-contact.painter-border-top { --painter-border-color: var(--color-vintage-rosewood); }
-
-/* Contact Page */
-[data-page="contact"] .bg-surface.painter-border-top { --painter-border-color: var(--color-mist-blue); }
-[data-page="contact"] .bg-gradient-hero.painter-border-top { --painter-border-color: #ffffff; }
-[data-page="contact"] .bg-black.painter-border-top { --painter-border-color: var(--color-mauve-plum); }
-
-/* Shop Page */
-[data-page="shop"] .bg-surface.painter-border-top { --painter-border-color: var(--color-vintage-rosewood); }
-[data-page="shop"] .bg-gradient-about.painter-border-top { --painter-border-color: #ffffff; }
-[data-page="shop"] .bg-gradient-hero.painter-border-top { --painter-border-color: var(--color-sea-glass); }
-
-/* Responsive sizing */
-@media (max-width: 768px) {
-  :root {
-    --painter-border-height: clamp(25px, 5vw, 60px);
-  }
-}
-
-@media (min-width: 1200px) {
-  :root {
-    --painter-border-height: clamp(60px, 10vw, 150px);
-  }
-}
-
-/* Content layering */
-.painter-border > * {
-  position: relative;
-  z-index: 2;
-}
+.painter-border-deep-ash { --painter-border-color: #2F2F2F; }

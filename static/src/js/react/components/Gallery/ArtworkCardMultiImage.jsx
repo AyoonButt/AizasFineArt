@@ -1,3 +1,4 @@
+
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 
@@ -209,7 +210,7 @@ const ArtworkCardMultiImage = ({ artwork, index = 0 }) => {
                   whileHover={{ y: 0, opacity: 1 }}
                   transition={{ delay: 0.1 }}
                 >
-                  <h3 className="font-playfair font-semibold text-lg mb-1 line-clamp-2">
+                  <h3 className="font-playfair font-semibold text-base mb-1 line-clamp-2">
                     {artwork.title}
                   </h3>
                   {artwork.medium && (
@@ -219,17 +220,7 @@ const ArtworkCardMultiImage = ({ artwork, index = 0 }) => {
                     </p>
                   )}
                   
-                  {/* Original Badge */}
-                  {getOriginalBadge() && (
-                    <motion.span 
-                      className={`inline-block mt-2 px-3 py-1 text-xs font-medium rounded-full ${getOriginalBadge().class}`}
-                      initial={{ scale: 1, opacity: 1 }}
-                      animate={{ scale: 1, opacity: 1 }}
-                      transition={{ delay: 0.1, type: "spring", stiffness: 300, damping: 24 }}
-                    >
-                      {getOriginalBadge().text}
-                    </motion.span>
-                  )}
+                  {/* Original Badge - Hidden per analysis requirements */}
                 </motion.div>
               </div>
 
@@ -253,7 +244,7 @@ const ArtworkCardMultiImage = ({ artwork, index = 0 }) => {
           <div className="p-4">
             {/* Title and Medium */}
             <div className="mb-2">
-              <h3 className="font-playfair font-semibold text-lg text-neutral-800 group-hover:text-primary-600 transition-colors line-clamp-1">
+              <h3 className="font-playfair font-semibold text-base text-neutral-800 group-hover:text-primary-600 transition-colors line-clamp-1">
                 {artwork.title}
               </h3>
               {artwork.medium && (
@@ -280,13 +271,7 @@ const ArtworkCardMultiImage = ({ artwork, index = 0 }) => {
                 </div>
               )}
               
-              <div className="flex items-center gap-2">
-                {getOriginalBadge() && (
-                  <span className={`${getOriginalBadge().class} text-xs px-2 py-1 rounded-full font-medium`}>
-                    {getOriginalBadge().text}
-                  </span>
-                )}
-              </div>
+              {/* Original badges removed per analysis requirements */}
             </div>
 
             {/* Multi-Image Indicator */}

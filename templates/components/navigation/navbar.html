@@ -2,24 +2,24 @@
 <nav class="navbar fixed top-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-sm border-b border-neutral-200 transition-all duration-300" 
      data-component="navbar" 
      data-gsap="fadeInUp">
-    <div class="container mx-auto px-4">
-        <div class="flex items-center justify-between h-16">
+    <div class="container">
+        <div class="flex items-center justify-between" style="min-height: 4rem; padding: var(--spacing-sm) 0;">
             
             <!-- Logo -->
             <div class="flex-shrink-0">
                 <a href="{% url 'home' %}" class="flex items-center space-x-2">
                     <div class="w-10 h-10 bg-primary-500 rounded-full flex items-center justify-center">
-                        <span class="text-white font-playfair font-bold text-lg">A</span>
+                        <span class="text-white text-logo font-bold text-lg">A</span>
                     </div>
                     <div class="hidden sm:block">
-                        <h1 class="font-playfair font-semibold text-xl text-neutral-800">Aiza's Fine Art</h1>
+                        <h1 class="text-logo font-semibold text-xl text-neutral-800">Aiza's Fine Art</h1>
                         <p class="text-xs text-neutral-600 -mt-1">Fort Worth, Texas</p>
                     </div>
                 </a>
             </div>
 
             <!-- Desktop Navigation -->
-            <div class="hidden md:flex items-center space-x-8">
+            <div class="hidden md:flex items-center" style="gap: var(--spacing-xl);">
                 {% for item in nav_items %}
                     <a href="{% url item.url_name %}" 
                        class="nav-link {% if current_page == item.url_name %}nav-link-active{% endif %}">
@@ -29,7 +29,7 @@
             </div>
 
             <!-- User Actions -->
-            <div class="flex items-center space-x-4">
+            <div class="flex items-center" style="gap: var(--spacing-md);">
                 
                 <!-- Search (Desktop) -->
                 <div class="hidden lg:block">
@@ -102,7 +102,7 @@
                     </div>
                 {% else %}
                     <!-- Enhanced Login/Signup Buttons -->
-                    <div class="flex items-center space-x-3">
+                    <div class="flex items-center" style="gap: var(--tight-spacing);">
                         <a href="{% url 'account_login' %}" 
                            class="px-4 py-2 text-sm font-medium text-neutral-700 hover:text-primary-600 hover:bg-primary-50 rounded-lg transition-all duration-200 border border-transparent hover:border-primary-200">
                             Sign In
@@ -115,7 +115,7 @@
                 {% endif %}
 
                 <!-- Cart/Wishlist Icons -->
-                <div class="flex items-center space-x-2">
+                <div class="flex items-center" style="gap: var(--spacing-xs);">
                     <a href="{% url 'wishlist' %}" class="p-2 text-neutral-700 hover:text-primary-500 transition-colors" title="Wishlist">
                         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z" />
@@ -141,18 +141,19 @@
         </div>
 
         <!-- Mobile Menu -->
-        <div id="mobile-menu" class="md:hidden hidden py-4 border-t border-neutral-200">
-            <div class="flex flex-col space-y-2">
+        <div id="mobile-menu" class="md:hidden hidden border-t border-neutral-200" style="padding: var(--spacing-lg) 0;">
+            <div class="flex flex-col" style="gap: var(--spacing-xs);">
                 {% for item in nav_items %}
                     <a href="{% url item.url_name %}" 
-                       class="block px-4 py-2 text-neutral-700 hover:text-primary-500 hover:bg-neutral-50 rounded-lg transition-colors
-                              {% if current_page == item.url_name %}text-primary-500 bg-primary-50{% endif %}">
+                       class="block text-neutral-700 hover:text-primary-500 hover:bg-neutral-50 rounded-lg transition-colors
+                              {% if current_page == item.url_name %}text-primary-500 bg-primary-50{% endif %}"
+                       style="padding: var(--spacing-xs) var(--spacing-md);">
                         {{ item.name }}
                     </a>
                 {% endfor %}
                 
                 <!-- Mobile Search -->
-                <div class="px-4 py-2">
+                <div style="padding: var(--spacing-xs) var(--spacing-md);">
                     <form action="/art/search/" method="get" class="relative">
                         <input type="search" 
                                name="q" 
@@ -166,8 +167,8 @@
 
                 <!-- Mobile Login/Signup Buttons -->
                 {% if not user.is_authenticated %}
-                <div class="px-4 py-2 border-t border-neutral-100 mt-2 pt-4">
-                    <div class="flex flex-col space-y-3">
+                <div class="border-t border-neutral-100" style="padding: var(--spacing-md); margin-top: var(--spacing-xs); padding-top: var(--spacing-md);">
+                    <div class="flex flex-col" style="gap: var(--tight-spacing);">
                         <a href="{% url 'account_login' %}" 
                            class="w-full px-4 py-2 text-center text-sm font-medium text-neutral-700 hover:text-primary-600 hover:bg-primary-50 rounded-lg transition-all duration-200 border border-neutral-200 hover:border-primary-200">
                             Sign In
@@ -180,9 +181,9 @@
                 </div>
                 {% else %}
                 <!-- Mobile User Menu -->
-                <div class="px-4 py-2 border-t border-neutral-100 mt-2 pt-4">
-                    <div class="flex flex-col space-y-2">
-                        <div class="flex items-center space-x-3 px-2 py-2">
+                <div class="border-t border-neutral-100" style="padding: var(--spacing-md); margin-top: var(--spacing-xs); padding-top: var(--spacing-md);">
+                    <div class="flex flex-col" style="gap: var(--spacing-xs);">
+                        <div class="flex items-center" style="gap: var(--tight-spacing); padding: var(--spacing-xs);">
                             <div class="w-8 h-8 bg-primary-100 rounded-full flex items-center justify-center">
                                 <span class="text-primary-600 text-sm font-medium">{{ user.first_name|first|default:user.username|first }}</span>
                             </div>

@@ -141,7 +141,7 @@
                 <div class="mb-6">
                     <div class="flex items-center justify-between mb-4">
                         <div>
-                            <h1 class="text-h1 font-playfair font-bold text-neutral-800 mb-2">{{ artwork.title }}</h1>
+                            <h1 class="text-h1 text-section-heading font-bold text-neutral-800 mb-2">{{ artwork.title }}</h1>
                             <p class="text-body text-neutral-600">{{ artwork.year_created }}</p>
                         </div>
                         
@@ -165,7 +165,7 @@
                     <!-- Price -->
                     {% if artwork.price %}
                     <div class="mb-6">
-                        <div class="price-display text-3xl font-playfair font-bold text-primary-600 mb-2">
+                        <div class="price-display text-3xl text-section-heading font-bold text-primary-600 mb-2">
                             {{ artwork.price_display }}
                         </div>
                         {% if artwork.allows_prints and artwork.is_available %}
@@ -176,7 +176,7 @@
                     </div>
                     {% else %}
                     <div class="mb-6">
-                        <div class="text-2xl font-playfair font-semibold text-neutral-700 mb-2">Price on Request</div>
+                        <div class="text-2xl text-section-heading font-semibold text-neutral-700 mb-2">Price on Request</div>
                         <p class="text-sm text-neutral-600">Contact us for pricing information</p>
                     </div>
                     {% endif %}
@@ -214,7 +214,7 @@
 
                 <!-- Description -->
                 <div class="mb-8">
-                    <h3 class="font-playfair font-semibold text-lg text-neutral-800 mb-4">About This Artwork</h3>
+                    <h3 class="text-section-heading font-semibold text-lg text-neutral-800 mb-4">About This Artwork</h3>
                     <div class="prose prose-neutral max-w-none">
                         <p class="text-neutral-600 leading-relaxed mb-4">{{ artwork.description }}</p>
                         
@@ -303,7 +303,7 @@
 {% if related_artworks %}
 <section class="py-16 bg-neutral-50">
     <div class="container mx-auto px-4">
-        <h2 class="text-h2 font-playfair font-semibold text-neutral-800 text-center mb-12">You Might Also Like</h2>
+        <h2 class="text-h2 text-section-heading font-semibold text-neutral-800 text-center mb-12">You Might Also Like</h2>
         
         <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
             {% for related_artwork in related_artworks %}
@@ -321,7 +321,7 @@
                         {% endif %}
                         <div class="artwork-overlay">
                             <div class="absolute bottom-4 left-4 text-white">
-                                <h3 class="font-playfair font-semibold text-lg mb-1">{{ related_artwork.title }}</h3>
+                                <h3 class="text-section-heading font-semibold text-lg mb-1">{{ related_artwork.title }}</h3>
                                 <p class="text-sm opacity-90">{{ related_artwork.get_medium_display }}</p>
                             </div>
                             <div class="absolute top-4 right-4 bg-white/20 backdrop-blur-sm rounded-full px-3 py-1 text-white text-sm">
@@ -332,7 +332,7 @@
                 </a>
                 
                 <div class="p-4">
-                    <h3 class="font-playfair font-semibold text-lg mb-2">
+                    <h3 class="text-section-heading font-semibold text-lg mb-2">
                         <a href="{{ related_artwork.get_absolute_url }}" class="hover:text-primary-600">{{ related_artwork.title }}</a>
                     </h3>
                     <div class="flex justify-between items-center">
@@ -358,7 +358,7 @@
     <div class="modal-backdrop absolute inset-0 bg-black/50" onclick="closeInquiryModal()"></div>
     <div class="modal-content relative bg-white rounded-xl max-w-2xl mx-auto mt-20 mx-4">
         <div class="modal-header flex justify-between items-center p-6 border-b">
-            <h3 class="text-xl font-playfair font-semibold">Inquire About "{{ artwork.title }}"</h3>
+            <h3 class="text-xl text-section-heading font-semibold">Inquire About "{{ artwork.title }}"</h3>
             <button onclick="closeInquiryModal()" class="text-neutral-400 hover:text-neutral-600">
                 <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>

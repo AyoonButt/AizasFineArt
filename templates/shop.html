@@ -10,7 +10,7 @@
 
 {% block content %}
 <!-- Gallery Header -->
-<section class="section-padding bg-vintage-rosewood">
+<section class="section-padding section-bottom-padding bg-vintage-rosewood">
     <div class="container">
         <div class="text-center max-w-4xl mx-auto">
             <div>
@@ -37,7 +37,7 @@
                 
                 <!-- Medium Filters (only shown for prints) -->
                 <div class="medium-filters" style="display: none;">
-                    <div class="flex items-center justify-center space-x-4">
+                    <div class="flex items-center justify-center" style="gap: var(--spacing-md);">
                         <label class="inline-flex items-center">
                             <input type="checkbox" class="medium-filter sr-only" value="watercolor">
                             <span class="medium-tag px-4 py-2 rounded-full text-caption font-medium bg-secondary-10 text-secondary cursor-pointer transition-all hover:bg-secondary-20">
@@ -59,10 +59,10 @@
 </section>
 
 <!-- Border between Header and Gallery Content -->
-<div class="painter-border painter-border-bottom painter-border-vintage-rosewood"></div>
+<div class="painter-border painter-border-bottom painter-border-surface"></div>
 
 <!-- Gallery Content -->
-<section class="section-padding bg-surface">
+<section class="section-padding section-bottom-padding bg-surface">
     <div class="container">
         <!-- Main Gallery -->
         <main class="max-w-7xl mx-auto">
@@ -170,10 +170,10 @@
 </section>
 
 <!-- Border between Gallery Content and Shopping Information -->
-<div class="painter-border painter-border-bottom painter-border-mauve-plum"></div>
+<div class="painter-border painter-border-bottom painter-border-sea-glass"></div>
 
 <!-- Shopping Information -->
-<section class="section-padding bg-gradient-about">
+<section class="section-padding section-bottom-padding bg-gradient-about">
     <div class="container">
         <div class="grid md:grid-cols-3 gap-8">
             <!-- Shipping Info -->
@@ -219,7 +219,7 @@
 </section>
 
 <!-- Border between Shopping Information and CTA -->
-<div class="painter-border painter-border-bottom painter-border-sea-glass"></div>
+<div class="painter-border painter-border-bottom painter-border-mauve-plum"></div>
 
 <!-- Call to Action -->
 <section class="section-padding bg-gradient-hero">

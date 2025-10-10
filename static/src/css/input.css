@@ -15,19 +15,19 @@
   
   body {
     @apply antialiased;
-    font-family: 'Karla', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family: var(--font-body);
     background-color: #F6ECEA;
     color: #2F2F2F;
   }
   
   h1, h2, h3, h4, h5, h6 {
     @apply font-medium;
-    font-family: 'Colton', serif;
+    font-family: var(--font-heading);
   }
   
   .accent-font {
     @apply font-medium tracking-wider;
-    font-family: 'Nadeko', serif;
+    font-family: var(--font-logo);
   }
 }
 
@@ -123,7 +123,7 @@
   }
   
   .artwork-overlay {
-    @apply absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300;
+    @apply absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300;
   }
   
   /* Masonry Layout */
@@ -407,14 +407,14 @@ Stagger animations
 }
 */
 
-/* Gallery hover animations - Simplified */
+/* Gallery hover animations - Enhanced per analysis */
 .artwork-card {
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .artwork-card:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+  transform: translateY(-3px);
+  box-shadow: 0 12px 24px rgba(156, 107, 104, 0.15);
 }
 
 /* Button pulse animation */
@@ -535,92 +535,7 @@ img[src=""]:after, img:not([src]):after {
 }
 
 
-/* Painter Border System (matches design-system.css) */
-/* Only bottom borders - rotated 180 degrees and positioned at section boundary */
-.painter-border-bottom::after {
-  content: '';
-  position: absolute;
-  bottom: 0;
-  left: -300px;
-  width: calc(100% + 600px);
-  height: clamp(40px, 8vw, 120px);
-  background: var(--painter-border-color, var(--color-vintage-rosewood, #9C6B68));
-  transform: rotate(180deg) translateY(50%);
-  mask: 
-    url('/static/images/painter_border.svg') no-repeat 0px center / 614px clamp(40px, 8vw, 120px),
-    url('/static/images/painter_border.svg') no-repeat 450px center / 614px clamp(40px, 8vw, 120px),
-    url('/static/images/painter_border.svg') no-repeat 900px center / 614px clamp(40px, 8vw, 120px),
-    url('/static/images/painter_border.svg') no-repeat 1350px center / 614px clamp(40px, 8vw, 120px),
-    url('/static/images/painter_border.svg') no-repeat 1800px center / 614px clamp(40px, 8vw, 120px);
-  -webkit-mask: 
-    url('/static/images/painter_border.svg') no-repeat 0px center / 614px clamp(40px, 8vw, 120px),
-    url('/static/images/painter_border.svg') no-repeat 450px center / 614px clamp(40px, 8vw, 120px),
-    url('/static/images/painter_border.svg') no-repeat 900px center / 614px clamp(40px, 8vw, 120px),
-    url('/static/images/painter_border.svg') no-repeat 1350px center / 614px clamp(40px, 8vw, 120px),
-    url('/static/images/painter_border.svg') no-repeat 1800px center / 614px clamp(40px, 8vw, 120px);
-  pointer-events: none;
-  z-index: 10;
-}
-
-/* Legacy compatibility classes */
-.section-border-top,
-.section-border-bottom {
-  position: relative;
-}
-
-.section-border-top::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: -300px;
-  width: calc(100% + 600px);
-  height: clamp(40px, 8vw, 120px);
-  background: var(--painter-border-color, #9C6B68);
-  mask: 
-    url('/static/images/painter_border.svg') no-repeat 0px center / 614px clamp(40px, 8vw, 120px),
-    url('/static/images/painter_border.svg') no-repeat 450px center / 614px clamp(40px, 8vw, 120px),
-    url('/static/images/painter_border.svg') no-repeat 900px center / 614px clamp(40px, 8vw, 120px),
-    url('/static/images/painter_border.svg') no-repeat 1350px center / 614px clamp(40px, 8vw, 120px),
-    url('/static/images/painter_border.svg') no-repeat 1800px center / 614px clamp(40px, 8vw, 120px);
-  -webkit-mask: 
-    url('/static/images/painter_border.svg') no-repeat 0px center / 614px clamp(40px, 8vw, 120px),
-    url('/static/images/painter_border.svg') no-repeat 450px center / 614px clamp(40px, 8vw, 120px),
-    url('/static/images/painter_border.svg') no-repeat 900px center / 614px clamp(40px, 8vw, 120px),
-    url('/static/images/painter_border.svg') no-repeat 1350px center / 614px clamp(40px, 8vw, 120px),
-    url('/static/images/painter_border.svg') no-repeat 1800px center / 614px clamp(40px, 8vw, 120px);
-  pointer-events: none;
-  z-index: 10;
-  transform: scaleY(-1);
-}
-
-.section-border-bottom::after {
-  content: '';
-  position: absolute;
-  bottom: 0;
-  left: -300px;
-  width: calc(100% + 600px);
-  height: clamp(40px, 8vw, 120px);
-  background: var(--painter-border-color, #9C6B68);
-  mask: 
-    url('/static/images/painter_border.svg') no-repeat 0px center / 614px clamp(40px, 8vw, 120px),
-    url('/static/images/painter_border.svg') no-repeat 450px center / 614px clamp(40px, 8vw, 120px),
-    url('/static/images/painter_border.svg') no-repeat 900px center / 614px clamp(40px, 8vw, 120px),
-    url('/static/images/painter_border.svg') no-repeat 1350px center / 614px clamp(40px, 8vw, 120px),
-    url('/static/images/painter_border.svg') no-repeat 1800px center / 614px clamp(40px, 8vw, 120px);
-  -webkit-mask: 
-    url('/static/images/painter_border.svg') no-repeat 0px center / 614px clamp(40px, 8vw, 120px),
-    url('/static/images/painter_border.svg') no-repeat 450px center / 614px clamp(40px, 8vw, 120px),
-    url('/static/images/painter_border.svg') no-repeat 900px center / 614px clamp(40px, 8vw, 120px),
-    url('/static/images/painter_border.svg') no-repeat 1350px center / 614px clamp(40px, 8vw, 120px),
-    url('/static/images/painter_border.svg') no-repeat 1800px center / 614px clamp(40px, 8vw, 120px);
-  pointer-events: none;
-  z-index: 10;
-}
-
-.section-border-primary { --painter-border-color: #9C6B68; }
-.section-border-secondary { --painter-border-color: #A38194; }
-.section-border-accent { --painter-border-color: #2F2F2F; }
-.section-border-muted { --painter-border-color: #9C6B68; }
+/* Painter border implementation moved to design-system.css for dynamic positioning */
 
 /* Painter border specific color classes */
 .painter-border-vintage-rosewood { --painter-border-color: #9C6B68; }

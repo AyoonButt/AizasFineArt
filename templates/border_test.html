@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Border Test{% endblock %}
+
+{% block content %}
+<style>
+    .test-section {
+        height: 400px;
+        padding: 2rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2rem;
+        font-weight: bold;
+    }
+    .bg-test1 { background-color: #C5D6D2; }
+    .bg-test2 { background-color: #F6ECEA; }
+    .bg-test3 { background-color: #9C6B68; color: white; }
+</style>
+
+<div class="test-section bg-test1">
+    <h1>Section 1 - Sea Glass Background</h1>
+</div>
+
+<!-- Border between sections -->
+<div class="painter-border painter-border-bottom painter-border-vintage-rosewood"></div>
+
+<div class="test-section bg-test2">
+    <h1>Section 2 - Pale Blush Background</h1>
+</div>
+
+<!-- Border between sections -->
+<div class="painter-border painter-border-bottom painter-border-mauve-plum"></div>
+
+<div class="test-section bg-test3">
+    <h1>Section 3 - Vintage Rosewood Background</h1>
+</div>
+
+<div style="padding: 2rem; background: #f0f0f0;">
+    <h2>Border Status:</h2>
+    <p>If you see decorative painter borders between the colored sections above, the implementation is working.</p>
+    <p>The borders should be large (300-600px height) and repeat across the width.</p>
+    <p>Current height setting: clamp(300px, 30vw, 600px)</p>
+    <p>SVG file: paintborder2_v1.svg (rotated 90 degrees)</p>
+    <p>Current approach: CSS mask with solid background color</p>
+</div>
+{% endblock %}
