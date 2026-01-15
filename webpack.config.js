@@ -9,11 +9,11 @@ module.exports = (env, argv) => {
     
     entry: {
       // Single main entry point to avoid complexity
-      main: './static/src/js/react/index.js',
+      main: './frontend/assets/static/src/js/react/index.js',
     },
 
     output: {
-      path: path.resolve('./static/dist/js/'),
+      path: path.resolve('./frontend/assets/static/dist/js/'),
       filename: isProduction ? '[name].[contenthash:8].bundle.js' : '[name].bundle.js',
       publicPath: '/static/dist/js/',
       clean: false, // Don't clean to avoid conflicts
@@ -61,8 +61,8 @@ module.exports = (env, argv) => {
     resolve: {
       extensions: ['.js', '.jsx'],
       alias: {
-        '@': path.resolve(__dirname, 'static/src/js/react'),
-        '@components': path.resolve(__dirname, 'static/src/js/react/components'),
+        '@': path.resolve(__dirname, 'frontend/assets/static/src/js/react'),
+        '@components': path.resolve(__dirname, 'frontend/assets/static/src/js/react/components'),
       }
     },
 

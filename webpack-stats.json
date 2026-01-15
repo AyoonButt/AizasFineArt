@@ -1,18 +1,29 @@
 {
   "status": "done",
   "assets": {
-    "main.bundle.js": {
-      "name": "main.bundle.js",
-      "path": "/mnt/c/Users/ayoon/projects/AizasFineArt/static/dist/js/main.bundle.js",
-      "publicPath": "/static/dist/js/main.bundle.js"
+    "main.01e623d1.bundle.js": {
+      "name": "main.01e623d1.bundle.js",
+      "path": "/mnt/c/Users/ayoon/projects/AizasFineArt/frontend/assets/static/dist/js/main.01e623d1.bundle.js",
+      "publicPath": "/static/dist/js/main.01e623d1.bundle.js"
+    },
+    "vendors.fb7fcc24.bundle.js": {
+      "name": "vendors.fb7fcc24.bundle.js",
+      "path": "/mnt/c/Users/ayoon/projects/AizasFineArt/frontend/assets/static/dist/js/vendors.fb7fcc24.bundle.js",
+      "publicPath": "/static/dist/js/vendors.fb7fcc24.bundle.js"
+    },
+    "vendors.fb7fcc24.bundle.js.LICENSE.txt": {
+      "name": "vendors.fb7fcc24.bundle.js.LICENSE.txt",
+      "path": "/mnt/c/Users/ayoon/projects/AizasFineArt/frontend/assets/static/dist/js/vendors.fb7fcc24.bundle.js.LICENSE.txt",
+      "publicPath": "/static/dist/js/vendors.fb7fcc24.bundle.js.LICENSE.txt"
     }
   },
   "chunks": {
     "main": [
-      "main.bundle.js"
+      "vendors.fb7fcc24.bundle.js",
+      "main.01e623d1.bundle.js"
     ]
   },
   "publicPath": "/static/dist/js/",
-  "startTime": 1758154785256,
-  "endTime": 1758154821996
+  "startTime": 1768108474831,
+  "endTime": 1768108490693
 }

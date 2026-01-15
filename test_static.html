@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Static Files Test</title>
+    <!-- Test CSS loading -->
+    <link rel="stylesheet" href="/static/dist/css/main.css">
+    <link rel="stylesheet" href="/static/src/css/design-system.css">
+    <style>
+        body { font-family: Arial; margin: 20px; }
+        .test-box { background: #f0f0f0; padding: 20px; margin: 10px 0; border: 1px solid #ccc; }
+        .success { background: #d4edda; color: #155724; }
+        .error { background: #f8d7da; color: #721c24; }
+    </style>
+</head>
+<body>
+    <h1>Static Files and React Test</h1>
+    
+    <div class="test-box">
+        <h3>CSS Test</h3>
+        <div class="btn btn-primary">Test Button (should be styled if CSS loads)</div>
+        <div style="color: var(--color-vintage-rosewood, red);">CSS Variable Test (should be brown if CSS loads)</div>
+    </div>
+    
+    <div class="test-box">
+        <h3>React Component Test</h3>
+        <div id="react-test" data-react-component="featured-slider">React component should mount here</div>
+    </div>
+    
+    <div class="test-box">
+        <h3>JavaScript Console Test</h3>
+        <div id="js-test">Check browser console for errors</div>
+    </div>
+    
+    <!-- Test React bundle loading -->
+    <script src="/static/dist/js/vendors.a7c2f661.bundle.js"></script>
+    <script src="/static/dist/js/main.7ef96d74.bundle.js"></script>
+    
+    <script>
+        // Test basic functionality
+        document.getElementById('js-test').innerHTML = 'JavaScript is working';
+        
+        // Test if React components object exists
+        setTimeout(() => {
+            if (window.ReactComponents) {
+                console.log('✓ ReactComponents loaded successfully');
+                document.getElementById('js-test').innerHTML += '<br>✓ ReactComponents loaded';
+            } else {
+                console.error('✗ ReactComponents not found');
+                document.getElementById('js-test').innerHTML += '<br>✗ ReactComponents not found';
+            }
+        }, 1000);
+    </script>
+</body>
+</html>
